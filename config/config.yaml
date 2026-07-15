@@ -1,0 +1,71 @@
+# =========================================================
+# Water Potability Classification - Project Configuration
+# =========================================================
+
+project:
+  name: "water-potability-classification"
+  random_state: 42
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  raw_filename: "Watera.csv"
+  processed_filename: "water_processed.csv"
+  target_column: "potability"
+
+preprocessing:
+  test_size: 0.2
+  missing_value_strategy: "mean"     # fill numeric NaNs with column mean
+  outlier_method: "iqr"              # clip outliers using IQR
+  outlier_columns:
+    - "ph"
+    - "hardness"
+    - "tds"
+    - "chlorine"
+    - "sulfate"
+    - "conductivity"
+    - "organic_carbon"
+    - "trihalomethanes"
+    - "turbidity"
+  scale_features: true
+
+models:
+  save_dir: "models"
+  best_model_filename: "best_model.pkl"
+  scaler_filename: "scaler.pkl"
+  candidates:
+    - "naive_bayes"
+    - "logistic_regression"
+    - "decision_tree"
+    - "random_forest"
+  hyperparameters:
+    naive_bayes: {}
+    logistic_regression:
+      max_iter: 1000
+    decision_tree:
+      random_state: 42
+    random_forest:
+      random_state: 42
+      n_estimators: 100
+
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+  cv_folds: 5
+
+mlflow:
+  enabled: true
+  tracking_uri: "sqlite:///mlruns/mlflow.db"
+  experiment_name: "water_potability_classification"
+
+visualization:
+  figures_dir: "reports/figures"
+  save_figures: true
+  dpi: 150
+
+logging:
+  level: "INFO"
+  log_file: "reports/pipeline.log"
